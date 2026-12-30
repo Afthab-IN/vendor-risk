@@ -2,7 +2,7 @@
 
 Third-party risk register for a clinic group that answers, for every vendor, how much harm it could do, how good its defences are, and whether HIPAA requires a business associate agreement before it sees patient data.
 
-**Live demo:** https://vendor-risk.vercel.app
+**Live demo:** https://afthab-vendor-risk.vercel.app
 
 Cedarline Health is a fictional outpatient group with 9 clinics and 162 staff. Every vendor, person and date in the demo is made up, and the data never leaves your browser.
 
