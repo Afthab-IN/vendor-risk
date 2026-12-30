@@ -1036,7 +1036,7 @@ export function seedActivity(vendors: readonly Vendor[]): ActivityEvent[] {
         vendorId: v.id,
         actor: r.reviewer,
         action: 'review.recorded',
-        detail: `${r.outcome.replace(/-/g, ' ')}: ${r.note}`,
+        detail: `${r.outcome === 'approved' ? 'Approved' : r.outcome === 'rejected' ? 'Rejected' : 'Approved with conditions'}. ${r.note}`,
       });
     }
     if (v.baa.requestedOn && v.baa.status !== 'none') {

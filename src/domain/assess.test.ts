@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { assessVendor, headline, portfolio, type Assessment } from './assess';
+import { boardActions } from './board';
 import { buildFlowMap, flowGroup, SYSTEMS } from './dataflow';
 import { registerCsv, REGISTER_HEADER, registerRows, vendorFile } from './export';
 import { QUESTION_BY_ID } from './questionnaire';
@@ -223,5 +224,18 @@ describe('exports', () => {
     };
     expect(file.assessment.baa.basis).toBe('stores-not-conduit');
     expect(file.assessment.baa.citations.length).toBeGreaterThan(0);
+  });
+});
+
+describe('board actions', () => {
+  it('asks for each BAA gap to be closed with its owner, then re-papering, then overdue Tier 1 reviews', () => {
+    const actions = boardActions(portfolio(all));
+    expect(actions[0]).toMatch(
+      /: (sign a BAA|get the requested BAA countersigned|re-sign the lapsed BAA) within 30 days/,
+    );
+    expect(actions.filter((x) => x.includes('within 30 days, or stop sending it PHI'))).toHaveLength(5);
+    expect(actions.some((x) => x.startsWith('Harborview Shredding: re-paper the BAA'))).toBe(true);
+    expect(actions.some((x) => x.startsWith('Complete the overdue Tier 1 reviews'))).toBe(true);
+    expect(actions.find((x) => x.startsWith('Ironleaf'))).toMatch(/re-sign the lapsed BAA/);
   });
 });

@@ -40,6 +40,6 @@ export default defineConfig({
   test: {
     include: ['src/**/*.test.ts'],
     environment: 'node',
-    coverage: { include: ['src/domain/**'], exclude: ['src/domain/**/*.test.ts'] },
+    coverage: { include: ['src/domain/**'], exclude: ['src/domain/**/*.test.ts', 'src/domain/testkit.ts'] },
   },
 });
